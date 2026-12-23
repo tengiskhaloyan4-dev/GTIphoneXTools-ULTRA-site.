@@ -16,7 +16,10 @@ async function loadNews() {
   const list = $('#newsList');
   if (!list) return;
   try {
-    const response = await fetch('/api/news');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 4500);
+    const response = await fetch('/api/news', { signal: controller.signal });
+    clearTimeout(timeout);
     if (!response.ok) return;
     const items = await response.json();
     if (!Array.isArray(items) || !items.length) return;
@@ -45,7 +48,10 @@ async function loadNews() {
   }
 }
 
-loadNews();
+// Load optional news after the first screen has rendered; it must never delay the page.
+const startNewsLoad = () => { void loadNews(); };
+if ('requestIdleCallback' in window) requestIdleCallback(startNewsLoad, { timeout: 2500 });
+else window.setTimeout(startNewsLoad, 900);
 
 
 // Seasonal New Year decorations expire automatically at 10:00 Europe/Berlin on 1 January 2027.
@@ -56,7 +62,7 @@ loadNews();
   const lights = document.querySelector('.holiday-lights');
   const snow = document.getElementById('holidaySnow');
   if (lights) {
-    for (let i = 0; i < 38; i += 1) {
+    for (let i = 0; i < 22; i += 1) {
       const bulb = document.createElement('i');
       bulb.style.animationDelay = (i % 7) * -0.23 + 's';
       lights.append(bulb);
@@ -64,7 +70,7 @@ loadNews();
   }
   if (snow) {
     const symbols = ['❄', '❅', '❆', '·'];
-    for (let i = 0; i < 48; i += 1) {
+    for (let i = 0; i < 20; i += 1) {
       const flake = document.createElement('span');
       flake.className = 'holiday-flake';
       flake.textContent = symbols[i % symbols.length];
