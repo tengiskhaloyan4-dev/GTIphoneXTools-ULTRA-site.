@@ -21,3 +21,5 @@
 .reference-keys .key-bottom{grid-column:span 2;background:#850d20;border-color:#e8bd67;font-size:clamp(17px,2.4vw,34px)}
 .reference-keys .key-space{grid-column:span 3;background:#850d20;border-color:#e8bd67;font-size:clamp(16px,2.4vw,32px);letter-spacing:0}
 @media(max-width:720px){.reference-keyboard{border-radius:13px!important;padding-bottom:9px!important}.reference-keyboard .demo-head{min-height:36px;padding:5px 9px;border-width:2px}.demo-record{gap:8px;padding:6px 8px}.record-button{padding:5px 8px;border-width:2px}.reference-keyboard .demo-tabs{gap:3px;padding:4px}.reference-keyboard .demo-tabs span,.reference-keyboard .demo-tabs b{padding:7px 1px;border-width:2px;border-radius:12px;font-size:clamp(6px,1.55vw,10px)}.reference-keys{gap:3px;padding:0 4px}.reference-keys span{min-height:clamp(25px,6.8vw,39px);border-width:2px;border-radius:18px;font-size:clamp(14px,4.4vw,22px)}.reference-keys .key-bottom{font-size:clamp(14px,4vw,20px)}.reference-keys .key-space{font-size:clamp(14px,4vw,20px)}}
+
+.reference-keys .key-enter{grid-column:span 3}
