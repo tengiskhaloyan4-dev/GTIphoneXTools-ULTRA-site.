@@ -63,16 +63,22 @@ app.get('/download/ipa', async (req, res) => {
     if (!response.ok) throw new Error(`GitHub release lookup returned ${response.status}`);
     const release = await response.json();
     const asset = release.assets?.find((item) => item.name === 'GTIphoneXTools.ipa' && item.state === 'uploaded');
-    if (!asset || !asset.browser_download_url) throw new Error('Latest successful release has no uploaded IPA asset');
+    if (release.draft || release.prerelease || !asset || !asset.browser_download_url)
+      throw new Error('Latest published release has no valid IPA asset');
     const target = new URL(asset.browser_download_url);
     if (target.hostname !== 'github.com' || !target.pathname.includes('/releases/download/'))
       throw new Error('Unexpected IPA download URL');
-    res.set('Cache-Control', 'no-store');
+    res.set({
+      'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+      Pragma: 'no-cache',
+      Expires: '0'
+    });
     return res.redirect(302, target.toString());
   } catch (error) {
     console.error('IPA download lookup failed:', error.message);
-    if (IPA_URL?.startsWith('https://')) return res.redirect(302, IPA_URL);
-    return res.status(503).type('text/plain').send('Сейчас не удалось получить ссылку на IPA. Попробуйте позже.');
+    // Never fall back to IPA_URL: it may point to an older build.
+    return res.status(503).set('Cache-Control', 'no-store').type('text/plain')
+      .send('Последняя сборка IPA пока не опубликована. Попробуйте позже.');
   }
 });
 
