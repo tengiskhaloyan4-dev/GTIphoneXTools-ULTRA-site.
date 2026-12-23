@@ -23,3 +23,32 @@
 @media(max-width:720px){.reference-keyboard{border-radius:13px!important;padding-bottom:9px!important}.reference-keyboard .demo-head{min-height:36px;padding:5px 9px;border-width:2px}.demo-record{gap:8px;padding:6px 8px}.record-button{padding:5px 8px;border-width:2px}.reference-keyboard .demo-tabs{gap:3px;padding:4px}.reference-keyboard .demo-tabs span,.reference-keyboard .demo-tabs b{padding:7px 1px;border-width:2px;border-radius:12px;font-size:clamp(6px,1.55vw,10px)}.reference-keys{gap:3px;padding:0 4px}.reference-keys span{min-height:clamp(25px,6.8vw,39px);border-width:2px;border-radius:18px;font-size:clamp(14px,4.4vw,22px)}.reference-keys .key-bottom{font-size:clamp(14px,4vw,20px)}.reference-keys .key-space{font-size:clamp(14px,4vw,20px)}}
 
 .reference-keys .key-enter{grid-column:span 3}
+
+/* New Year seasonal theme — automatically enabled until 01 Jan 2027, 10:00 Europe/Berlin */
+.holiday-fx{display:none}
+body.holiday-mode{background:radial-gradient(ellipse at 50% 0%,#174b3a38,transparent 42%),radial-gradient(ellipse at 90% 20%,#8d15242b,transparent 35%),#070d12}
+body.holiday-mode .site-header{border-bottom-color:#d6b65d55;background:#07110fe8}
+body.holiday-mode .site-glow{background:#087dff;opacity:.07}
+body.holiday-mode .hero-v2{background:linear-gradient(180deg,#07110b24,#07110b00)}
+body.holiday-mode .ticker{background:linear-gradient(90deg,#65101c,#0b281c 50%,#65101c);border-color:#d6b65d55}
+body.holiday-mode .action-primary{background:linear-gradient(110deg,#b51e32,#e6b958);color:#fff;box-shadow:0 8px 30px #a20e2940}
+body.holiday-mode .hero-v2 h1 em,body.holiday-mode .section-top h2 em,body.holiday-mode .community-copy h2 em,body.holiday-mode .download-panel h2 em{color:#e8bd67;text-shadow:0 0 30px #e8bd6740}
+body.holiday-mode .holiday-fx{display:block;position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
+.holiday-garland{position:absolute;top:0;left:-2%;width:104%;height:46px;border-top:0;border-bottom:1px solid #d6b65d20;background:radial-gradient(ellipse at 50% -55%,transparent 55%,#c9a65a 56%,transparent 57%);opacity:.9}
+.holiday-lights{position:absolute;top:7px;left:0;right:0;height:40px;display:flex;justify-content:space-around;align-items:flex-start}
+.holiday-lights i{display:block;width:9px;height:13px;border-radius:50% 50% 45% 45%;background:#ffdf86;box-shadow:0 0 8px 3px #ffd36b99,0 0 18px 5px #ffbd4d55;animation:holidayGlow 1.8s ease-in-out infinite alternate}
+.holiday-lights i:nth-child(3n){background:#ef4355;box-shadow:0 0 9px 3px #ef435599;animation-delay:.5s}
+.holiday-lights i:nth-child(3n + 1){background:#52d9a2;box-shadow:0 0 9px 3px #52d9a299;animation-delay:1s}
+.holiday-snow{position:absolute;inset:0;overflow:hidden}
+.holiday-flake{position:absolute;top:-25px;left:var(--x);color:#fff;font-size:var(--s);opacity:var(--o);text-shadow:0 0 7px #c9efff;animation:holidayFall var(--d) linear var(--delay) infinite;will-change:transform}
+@keyframes holidayFall{0%{transform:translate3d(0,-25px,0) rotate(0)}100%{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+@keyframes holidayGlow{from{filter:brightness(.7)}to{filter:brightness(1.5)}}
+.community-links a{display:inline-flex;align-items:center;justify-content:center;min-width:138px;padding:14px 19px;border:1px solid #36a9ff80;border-radius:8px;background:linear-gradient(145deg,#132b42,#0b1725);box-shadow:inset 0 1px #ffffff18,0 8px 22px #0005;font-size:12px;letter-spacing:.3px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.community-links a:hover{transform:translateY(-3px);border-color:#8bdcff;box-shadow:0 8px 25px #1689ed35}
+.community-links a:first-child{border-color:#647cf0;background:linear-gradient(145deg,#28366c,#101a35)}
+.community-links a:last-child{border-color:#36a9ff;background:linear-gradient(145deg,#12649a,#0d2944)}
+.community-links b{font-size:16px;margin-left:20px;color:#fff}
+body.holiday-mode .community-links a{border-color:#e8bd67;background:linear-gradient(145deg,#861426,#3a101a);box-shadow:0 8px 22px #8e142d40}
+body.holiday-mode .community-links a:last-child{background:linear-gradient(145deg,#0e684a,#0b2a20);border-color:#6ed8a8}
+@media(max-width:720px){.holiday-garland{height:30px}.holiday-lights{height:28px}.holiday-lights i{width:6px;height:9px}.holiday-flake{font-size:var(--s)}.community-links{gap:9px}.community-links a{min-width:0;flex:1;padding:13px 12px;font-size:11px}.community-links b{margin-left:10px}}
+@media(prefers-reduced-motion:reduce){.holiday-flake,.holiday-lights i{animation:none!important}}
