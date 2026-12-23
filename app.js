@@ -21,12 +21,12 @@ const form = (id, title, inner, button) => `<form class="card" data-api="${id}">
 const pages = {
   home: () => `<h1>GTIphoneXTools ULTRA</h1><p>Инструменты администратора на iPhone: команды, наказания и своя клавиатура.</p><a class="btn" href="#download">Скачать приложение</a>${features}`,
   features: () => `<h2>Возможности</h2>${features}`,
-  download: async () => {
-    const { ipa } = await api('config');
-    return `<h2>Скачать IPA</h2>` + (ipa
-      ? `<p>Перед установкой на iPhone файл нужно подписать.</p><a class="btn" href="${esc(ipa)}">Скачать IPA</a>`
-      : `<p>Файл пока не опубликован. Следите за новостями.</p>`);
-  },
+  download: () => `
+    <h2>Скачать IPA</h2>
+    <p>Здесь всегда доступна последняя успешно опубликованная сборка GTIphoneXTools.</p>
+    <p>Перед установкой на iPhone файл нужно подписать.</p>
+    <a class="btn" href="/download/ipa" rel="noopener">Скачать последнюю версию IPA</a>
+  `,
   news: async () => {
     const n = await api('news');
     return `<h2>Новости и обновления</h2>` + (n.length
