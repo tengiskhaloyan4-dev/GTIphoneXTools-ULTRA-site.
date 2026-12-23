@@ -46,3 +46,35 @@ async function loadNews() {
 }
 
 loadNews();
+
+
+// Seasonal New Year decorations expire automatically at 10:00 Europe/Berlin on 1 January 2027.
+(() => {
+  const holidayEndsAt = new Date('2027-01-01T10:00:00+01:00').getTime();
+  if (Date.now() >= holidayEndsAt) return;
+  document.body.classList.add('holiday-mode');
+  const lights = document.querySelector('.holiday-lights');
+  const snow = document.getElementById('holidaySnow');
+  if (lights) {
+    for (let i = 0; i < 38; i += 1) {
+      const bulb = document.createElement('i');
+      bulb.style.animationDelay = (i % 7) * -0.23 + 's';
+      lights.append(bulb);
+    }
+  }
+  if (snow) {
+    const symbols = ['❄', '❅', '❆', '·'];
+    for (let i = 0; i < 48; i += 1) {
+      const flake = document.createElement('span');
+      flake.className = 'holiday-flake';
+      flake.textContent = symbols[i % symbols.length];
+      flake.style.setProperty('--x', (i * 37 % 100) + '%');
+      flake.style.setProperty('--s', (8 + (i * 7 % 13)) + 'px');
+      flake.style.setProperty('--o', (0.35 + (i % 6) * 0.1).toFixed(2));
+      flake.style.setProperty('--d', (10 + (i * 5 % 15)) + 's');
+      flake.style.setProperty('--delay', (-1 * (i * 0.73 % 24)) + 's');
+      flake.style.setProperty('--drift', ((i % 2 ? 1 : -1) * (12 + i % 45)) + 'px');
+      snow.append(flake);
+    }
+  }
+})();
