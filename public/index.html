@@ -22,7 +22,7 @@
     <nav class="nav" id="nav">
       <a href="#features">Возможности</a><a href="#updates">Обновления</a><a href="#vip">VIP</a>
     </nav>
-    <div class="top-actions"><button class="btn btn-ghost" id="loginOpen">Войти</button><button class="btn btn-primary" id="registerOpen">Создать аккаунт <span>↗</span></button><button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button></div>
+    <div class="top-actions"><button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button></div>
   </header>
 
   <main>
@@ -61,7 +61,7 @@
       <div class="feature-grid">
         <article class="feature-card feature-wide"><div class="feature-number">01 / COMMANDS</div><div class="feature-symbol">⌘</div><h3>Быстрые команды</h3><p>Удобная система команд и шаблонов для ускорения административной работы.</p><span class="card-arrow">↗</span><div class="card-glow"></div></article>
         <article class="feature-card"><div class="feature-number">02 / TRACKER</div><div class="feature-symbol">◎</div><h3>Chat Tracker</h3><p>Помогает отслеживать входящие обращения и работать с репортами.</p><span class="card-arrow">↗</span></article>
-        <article class="feature-card"><div class="feature-number">03 / PROFILE</div><div class="feature-symbol">◈</div><h3>Личный профиль</h3><p>Ваш аккаунт, данные и настройки в одном пространстве.</p><span class="card-arrow">↗</span></article>
+        <article class="feature-card"><div class="feature-number">03 / PROFILE</div><div class="feature-symbol">◈</div><h3>Настройки клавиатуры</h3><p>Персонализация внешнего вида и удобная настройка рабочих инструментов.</p><span class="card-arrow">↗</span></article>
         <article class="feature-card feature-gold" id="vip"><div class="feature-number">04 / VIP ACCESS</div><div class="feature-symbol">♛</div><h3>VIP-привилегии</h3><p>Особый статус и дополнительные возможности платформы.</p><span class="card-arrow">↗</span></article>
       </div>
     </section>
@@ -76,20 +76,5 @@
 
   <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">GT<span>✦</span></span><span class="brand-copy">GTIPHONE<span>XTOOLS</span><small>iOS EDITION</small></span></a><span>© <span id="year"></span> GTIphoneXTools. Неофициальный фан-проект.</span><div class="footer-socials"><a href="https://discord.gg/nKxYsDNqq" target="_blank" rel="noopener">Discord</a><a href="https://t.me/+VY0_ksIbXbdhNGQy" target="_blank" rel="noopener">Telegram</a></div><a href="#home">НАВЕРХ ↑</a></footer>
 
-  <div class="modal-backdrop" id="authModal" hidden>
-    <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
-      <div class="eyebrow"><i></i> GTIPHONE XTOOLS</div><h2 id="modalTitle">С ВОЗВРАЩЕНИЕМ.</h2><p class="modal-sub" id="modalSub">Войдите в свой аккаунт, чтобы продолжить.</p>
-      <form id="authForm">
-        <label for="authLogin">Логин</label><input id="authLogin" name="login" autocomplete="username" minlength="3" maxlength="24" required placeholder="Ваш логин">
-        <label for="authPassword">Пароль</label><input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="Не менее 8 символов">
-        <label class="name-label" for="authName" hidden>Отображаемое имя</label><input class="name-input" id="authName" name="name" maxlength="40" hidden placeholder="Как к вам обращаться">
-        <button class="btn btn-primary auth-submit" id="authSubmit" type="submit">Войти <span>↗</span></button>
-        <p class="auth-switch" id="authSwitch">Нет аккаунта? <button type="button" id="switchMode">Зарегистрироваться</button></p>
-        <p class="form-message" id="formMessage" role="status"></p>
-      </form>
-    </section>
-  </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
