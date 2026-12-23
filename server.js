@@ -4,7 +4,7 @@ import bcrypt from 'bcryptjs';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
-const { DATABASE_URL, SESSION_SECRET, IPA_URL, PORT = 3000, NODE_ENV } = process.env;
+const { DATABASE_URL, SESSION_SECRET, PORT = 3000, NODE_ENV } = process.env;
 if (DATABASE_URL && !SESSION_SECRET) throw new Error('Set SESSION_SECRET');
 const db = DATABASE_URL ? new pg.Pool({ connectionString: DATABASE_URL }) : null;
 if (db) await db.query(`
@@ -82,7 +82,6 @@ app.get('/download/ipa', async (req, res) => {
   }
 });
 
-app.get('/api/config', (req, res) => res.json({ ipa: IPA_URL?.startsWith('https://') ? IPA_URL : null }));
 app.get('/api/news', needDb, wrap(async (req, res) =>
   res.json((await db.query('SELECT title,body,created FROM news ORDER BY created DESC LIMIT 20')).rows)));
 app.post('/api/register', needDb, limit, wrap(async (req, res) => {
