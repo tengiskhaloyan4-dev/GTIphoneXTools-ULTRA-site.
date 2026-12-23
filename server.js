@@ -52,6 +52,30 @@ const limit = (req, res, next) => {
 };
 const okPass = (p) => typeof p === 'string' && p.length >= 8 && Buffer.byteLength(p) <= 72;
 
+// Always resolve the newest successful IPA release at download time.
+// Failed builds never publish a release, so the previous working IPA stays available.
+app.get('/download/ipa', async (req, res) => {
+  try {
+    const response = await fetch('https://api.github.com/repos/tengiskhaloyan4-dev/GTIphoneXTools/releases/latest', {
+      headers: { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
+      signal: AbortSignal.timeout(6000)
+    });
+    if (!response.ok) throw new Error(`GitHub release lookup returned ${response.status}`);
+    const release = await response.json();
+    const asset = release.assets?.find((item) => item.name === 'GTIphoneXTools.ipa' && item.state === 'uploaded');
+    if (!asset || !asset.browser_download_url) throw new Error('Latest successful release has no uploaded IPA asset');
+    const target = new URL(asset.browser_download_url);
+    if (target.hostname !== 'github.com' || !target.pathname.includes('/releases/download/'))
+      throw new Error('Unexpected IPA download URL');
+    res.set('Cache-Control', 'no-store');
+    return res.redirect(302, target.toString());
+  } catch (error) {
+    console.error('IPA download lookup failed:', error.message);
+    if (IPA_URL?.startsWith('https://')) return res.redirect(302, IPA_URL);
+    return res.status(503).type('text/plain').send('Сейчас не удалось получить ссылку на IPA. Попробуйте позже.');
+  }
+});
+
 app.get('/api/config', (req, res) => res.json({ ipa: IPA_URL?.startsWith('https://') ? IPA_URL : null }));
 app.get('/api/news', needDb, wrap(async (req, res) =>
   res.json((await db.query('SELECT title,body,created FROM news ORDER BY created DESC LIMIT 20')).rows)));
